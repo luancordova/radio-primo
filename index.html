@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rádio do Primo</title>
+</head>
+<body>
+  <h1>🎧 Rádio Secreta</h1>
+
+  <audio id="player" controls>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <button onclick="startMusic()">Tocar para todos</button>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "COLE_AQUI",
+      authDomain: "COLE_AQUI",
+      databaseURL: "COLE_AQUI",
+      projectId: "COLE_AQUI"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const musicRef = ref(db, "music/start");
+
+    const player = document.getElementById("player");
+
+    window.startMusic = function() {
+      set(musicRef, Date.now());
+    }
+
+    onValue(musicRef, (snapshot) => {
+      const startTime = snapshot.val();
+      if (startTime) {
+        const delay = (Date.now() - startTime) / 1000;
+        player.currentTime = delay;
+        player.play();
+      }
+    });
+  </script>
+</body>
+</html>
